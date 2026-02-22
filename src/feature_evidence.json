@@ -1,0 +1,119 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-homepage-that-lists-10-demo-music-bands-with-their-names-brief-descriptions-and-representative-images",
+      "featureTitle": "Create a homepage that lists 10 demo music bands with their names, brief descriptions, and representative images",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BandCard.tsx",
+        "frontend/src/pages/BandListPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-individual-band-detail-pages-that-display-one-video-showreel-a-gallery-of-five-photos-and-a-written-note-about-the-band-s-background-and-experience",
+      "featureTitle": "Create individual band detail pages that display one video showreel, a gallery of five photos, and a written note about the band's background and experience",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PhotoGallery.tsx",
+        "frontend/src/pages/BandDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-comprehensive-booking-form-for-each-band-with-the-following-fields-applicant-name-contact-number-email-id-type-of-event-number-of-guests-venue-location-outdoor-or-indoor-event-duration-event-date-venue-of-event-required-number-of-musicians-required-number-of-vocalists-special-note-textarea-and-toggle-buttons-for-sound-setup-required-travel-allowances-provided-lodging-provided-food-provided-and-drinks-and-snacks-provided",
+      "featureTitle": "Implement a comprehensive booking form for each band with the following fields: applicant name, contact number, email ID, type of event, number of guests, venue location (outdoor or indoor), event duration, event date, venue of event, required number of musicians, required number of vocalists, special note textarea, and toggle buttons for sound setup required, travel allowances provided, lodging provided, food provided, and drinks and snacks provided",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useSubmitBooking.ts",
+        "frontend/src/pages/BookingConfirmationPage.tsx",
+        "frontend/src/pages/BookingFormPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-store-all-booking-form-submissions-in-the-backend-and-provide-an-admin-view-to-display-all-booking-requests-with-complete-details-so-they-can-be-reviewed-and-clients-contacted",
+      "featureTitle": "Store all booking form submissions in the backend and provide an admin view to display all booking requests with complete details so they can be reviewed and clients contacted",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/hooks/useIsAdmin.ts",
+        "frontend/src/pages/AdminBookingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-creative-professional-visual-theme-appropriate-for-a-music-band-booking-platform-with-consistent-styling-across-all-pages-including-the-band-listing-band-detail-pages-and-booking-forms",
+      "featureTitle": "Apply a creative, professional visual theme appropriate for a music band booking platform with consistent styling across all pages including the band listing, band detail pages, and booking forms",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

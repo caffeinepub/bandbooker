@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes for band listing, band details, booking form, confirmation, and admin pages wrapped in a Layout component.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component that provides consistent structure with Header and Footer around all pages.",
+  "frontend/src/components/Header.tsx": "Responsive header component with logo, navigation links, admin menu (conditional), and login/logout functionality with mobile menu support.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying copyright, attribution to caffeine.ai with UTM tracking, and love icon.",
+  "frontend/src/pages/BandListPage.tsx": "Homepage displaying hero banner and grid of all available bands with loading and error states.",
+  "frontend/src/components/BandCard.tsx": "Reusable card component for displaying individual band preview with image, name, description, and hover effects.",
+  "frontend/src/pages/BandDetailPage.tsx": "Detailed band page showing profile image, video showreel, background information, photo gallery, and booking CTA button.",
+  "frontend/src/components/PhotoGallery.tsx": "Photo gallery component displaying band images in a responsive grid with click-to-enlarge modal functionality.",
+  "frontend/src/pages/BookingFormPage.tsx": "Comprehensive booking form with validation collecting applicant info, event details, band requirements, and amenities with all required fields.",
+  "frontend/src/pages/BookingConfirmationPage.tsx": "Success page displayed after booking submission with next steps information and navigation options.",
+  "frontend/src/pages/AdminBookingsPage.tsx": "Admin-only page displaying all booking requests with full details in card format, protected by access control.",
+  "frontend/src/components/AccessDeniedScreen.tsx": "Error screen shown to unauthorized users attempting to access admin-only pages.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching bands and bookings from the backend with proper actor dependency handling.",
+  "frontend/src/hooks/useSubmitBooking.ts": "React Query mutation hook for submitting booking requests with cache invalidation.",
+  "frontend/src/hooks/useIsAdmin.ts": "Hook to check if current user has admin privileges using backend authorization.",
+  "frontend/src/index.css": "Global styles with music-themed OKLCH color system featuring warm oranges, reds, and golds for both light and dark modes with custom stage color utilities.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom stage colors (orange, red, gold) and music-themed design tokens."
+}

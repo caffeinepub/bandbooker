@@ -1,0 +1,143 @@
+{
+  "kind": "build_request",
+  "title": "Live music band booking web app with 10 demo bands and booking form",
+  "projectName": "BandBooker",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a homepage that lists 10 demo music bands with their names, brief descriptions, and representative images",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "multiple bands shall be listed, list some demo bands, list 10 demo bands"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage displays exactly 10 bands in a grid or list layout",
+        "Each band card shows band name, brief description, and image",
+        "Clicking a band navigates to that band's detail page"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create individual band detail pages that display one video showreel, a gallery of five photos, and a written note about the band's background and experience",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "clicking a band shall open a page with one video showreel and five photo gallery along with written note about them and their experience"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each band has a dedicated detail page accessible via unique route",
+        "Page displays exactly one embedded video showreel",
+        "Page displays a gallery of exactly five band photos",
+        "Page includes descriptive text about the band's experience and background",
+        "Page includes a booking button or form access"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a comprehensive booking form for each band with the following fields: applicant name, contact number, email ID, type of event, number of guests, venue location (outdoor or indoor), event duration, event date, venue of event, required number of musicians, required number of vocalists, special note textarea, and toggle buttons for sound setup required, travel allowances provided, lodging provided, food provided, and drinks and snacks provided",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "while booking a form shall contain name of the applicant, contact number, email-id, type of event, number of guests, outdoor or indoor, duration of event, date of event, venue of event, required number of musicians, required number of vocalist, one special note, sound setup required or not button, travel allowances provided or not button, lodging provided or not button, fooding provided or not button, drinks and snacks provided or not button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes text input for applicant name",
+        "Form includes phone number input for contact number",
+        "Form includes email input for email ID",
+        "Form includes field for type of event",
+        "Form includes numeric input for number of guests",
+        "Form includes selection for outdoor or indoor venue",
+        "Form includes input for event duration",
+        "Form includes date picker for event date",
+        "Form includes text input for venue of event",
+        "Form includes numeric input for required number of musicians",
+        "Form includes numeric input for required number of vocalists",
+        "Form includes textarea for special notes",
+        "Form includes toggle/checkbox for sound setup required",
+        "Form includes toggle/checkbox for travel allowances provided",
+        "Form includes toggle/checkbox for lodging provided",
+        "Form includes toggle/checkbox for food provided",
+        "Form includes toggle/checkbox for drinks and snacks provided",
+        "Form validates all required fields before submission",
+        "Form submission creates a booking request record"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store all booking form submissions in the backend and provide an admin view to display all booking requests with complete details so they can be reviewed and clients contacted",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores all booking submissions with all form fields",
+        "Admin interface displays list of all booking requests",
+        "Each booking displays all submitted information including applicant details, event details, and requirements",
+        "Booking list shows which band was booked for each request"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a creative, professional visual theme appropriate for a music band booking platform with consistent styling across all pages including the band listing, band detail pages, and booking forms",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Website has a cohesive color scheme that evokes music and entertainment (avoid generic blue and purple)",
+        "Typography is clear and modern, suitable for both headings and body text",
+        "Layout is responsive and works well on desktop and mobile devices",
+        "Interactive elements have clear hover and active states",
+        "Visual hierarchy guides users naturally from band discovery to booking"
+      ]
+    }
+  ],
+  "constraints": [
+    "Cannot directly integrate WhatsApp API to send messages to specific phone numbers",
+    "Must use Motoko for backend and React with TypeScript for frontend",
+    "All booking data must be stored in the backend canister"
+  ],
+  "nonGoals": [
+    "Direct WhatsApp message sending integration",
+    "Payment processing or pricing display",
+    "User authentication for band owners",
+    "Real-time availability calendars",
+    "Integration with external booking or calendar services"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner showing live music performance with energetic atmosphere (hero-banner.dim_1920x600.png)",
+      "Band profile photo 1 showing rock band performing on stage (band-1-profile.dim_400x400.png)",
+      "Band profile photo 2 showing jazz ensemble with instruments (band-2-profile.dim_400x400.png)",
+      "Band profile photo 3 showing acoustic duo with guitars (band-3-profile.dim_400x400.png)",
+      "Band profile photo 4 showing DJ setup at wedding reception (band-4-profile.dim_400x400.png)",
+      "Band profile photo 5 showing classical string quartet (band-5-profile.dim_400x400.png)",
+      "Band profile photo 6 showing pop cover band with vocalist (band-6-profile.dim_400x400.png)",
+      "Band profile photo 7 showing traditional folk musicians (band-7-profile.dim_400x400.png)",
+      "Band profile photo 8 showing electronic music duo with synthesizers (band-8-profile.dim_400x400.png)",
+      "Band profile photo 9 showing blues band with saxophone (band-9-profile.dim_400x400.png)",
+      "Band profile photo 10 showing indie rock band outdoors (band-10-profile.dim_400x400.png)",
+      "Generic concert crowd silhouette for background decoration (crowd-silhouette.dim_1200x400.png)",
+      "Music note icon for booking confirmation (music-note-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

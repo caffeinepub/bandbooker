@@ -1,0 +1,182 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Live music band booking web app with 10 demo bands and booking form",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a homepage that lists 10 demo music bands with their names, brief descriptions, and representative images",
+      "acceptanceCriteria": [
+        "Homepage displays exactly 10 bands in a grid or list layout",
+        "Each band card shows band name, brief description, and image",
+        "Clicking a band navigates to that band's detail page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BandListPage.tsx",
+          "operation": "create",
+          "description": "Create BandListPage component that fetches all bands using getAllBands backend method and displays them in a responsive grid. Each band card shows name, description, and image from frontend/public/assets/generated/band-{1-10}-profile.dim_400x400.png. Cards are clickable and navigate to /band/:id detail page. Include the generated hero-banner.dim_1920x600.png from frontend/public/assets/generated/hero-banner.dim_1920x600.png as a hero section at the top of the page."
+        },
+        {
+          "path": "frontend/src/components/BandCard.tsx",
+          "operation": "create",
+          "description": "Create reusable BandCard component that displays a single band's name, description, and image. Include hover effects and click handler to navigate to band detail page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for BandListPage at path '/' so it serves as the homepage. Ensure proper routing setup with React Router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create individual band detail pages that display one video showreel, a gallery of five photos, and a written note about the band's background and experience",
+      "acceptanceCriteria": [
+        "Each band has a dedicated detail page accessible via unique route",
+        "Page displays exactly one embedded video showreel",
+        "Page displays a gallery of exactly five band photos",
+        "Page includes descriptive text about the band's experience and background",
+        "Page includes a booking button or form access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BandDetailPage.tsx",
+          "operation": "create",
+          "description": "Create BandDetailPage component that uses useParams to get band id from route, fetches band data using getBand backend method. Display band name, background text, embedded video using ExternalBlob.getDirectURL(), a gallery of five photos using ExternalBlob.getDirectURL() for each image, and a 'Book This Band' button that navigates to the booking form. Use the blob-storage component to handle video and gallery images; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PhotoGallery.tsx",
+          "operation": "create",
+          "description": "Create PhotoGallery component that displays an array of ExternalBlob images in a responsive grid layout. Support click-to-enlarge functionality for better user experience."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for BandDetailPage at path '/band/:id' to enable navigation to individual band detail pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement a comprehensive booking form for each band with all required fields and toggles",
+      "acceptanceCriteria": [
+        "Form includes text input for applicant name",
+        "Form includes phone number input for contact number",
+        "Form includes email input for email ID",
+        "Form includes field for type of event",
+        "Form includes numeric input for number of guests",
+        "Form includes selection for outdoor or indoor venue",
+        "Form includes input for event duration",
+        "Form includes date picker for event date",
+        "Form includes text input for venue of event",
+        "Form includes numeric input for required number of musicians",
+        "Form includes numeric input for required number of vocalists",
+        "Form includes textarea for special notes",
+        "Form includes toggle/checkbox for sound setup required",
+        "Form includes toggle/checkbox for travel allowances provided",
+        "Form includes toggle/checkbox for lodging provided",
+        "Form includes toggle/checkbox for food provided",
+        "Form includes toggle/checkbox for drinks and snacks provided",
+        "Form validates all required fields before submission",
+        "Form submission creates a booking request record"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookingFormPage.tsx",
+          "operation": "create",
+          "description": "Create BookingFormPage component with comprehensive form containing all required fields: applicantName (text), contactNumber (tel), email (email), eventType (select or text), numGuests (number), eventLocation (radio: outdoor/indoor), duration (number), eventDate (date), venue (text), numMusicians (number), numVocalists (number), specialNote (textarea), and toggle switches for soundSetup, travelAllowances, lodging, food, drinksSnacks (all boolean). Use React Hook Form or controlled components for state management. Validate all required fields. On submit, call addBookingRequest backend method with BookingRequest type. Show success message and navigate to confirmation page on successful submission."
+        },
+        {
+          "path": "frontend/src/pages/BookingConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create BookingConfirmationPage component that displays a success message after booking submission. Include the generated music-note-icon.dim_128x128.png from frontend/public/assets/generated/music-note-icon.dim_128x128.png as a visual confirmation element. Provide navigation back to band list or band detail page."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitBooking.ts",
+          "operation": "create",
+          "description": "Create useSubmitBooking hook using React Query mutation to handle booking form submission. Call actor.addBookingRequest with form data, handle loading and error states, and trigger success callback for navigation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for BookingFormPage at path '/booking/:bandId' and BookingConfirmationPage at path '/booking/confirmation' to enable booking flow navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Store all booking form submissions and provide an admin view to display all booking requests",
+      "acceptanceCriteria": [
+        "Admin interface displays list of all booking requests",
+        "Each booking displays all submitted information including applicant details, event details, and requirements",
+        "Booking list shows which band was booked for each request"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminBookingsPage.tsx",
+          "operation": "create",
+          "description": "Create AdminBookingsPage component that fetches all bookings using getAllBookings backend method. Display bookings in a table or card list showing all fields: applicantName, contactNumber, email, eventType, numGuests, eventLocation, duration, eventDate, venue, numMusicians, numVocalists, specialNote, and all boolean toggles (soundSetup, travelAllowances, lodging, food, drinksSnacks). Use the authorization component to restrict access to admin users only; verify the component's usage instructions before implementing. Show AccessDeniedScreen if user is not admin."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create AccessDeniedScreen component that displays an appropriate message when unauthorized users try to access admin-only pages. Include a button to navigate back to the homepage."
+        },
+        {
+          "path": "frontend/src/hooks/useIsAdmin.ts",
+          "operation": "create",
+          "description": "Create useIsAdmin hook using React Query to fetch admin status via isCallerAdmin backend method. Return loading state and admin boolean. Use authorization component for role checking; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllBookings.ts",
+          "operation": "create",
+          "description": "Create useGetAllBookings hook using React Query to fetch all booking requests via getAllBookings backend method. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for AdminBookingsPage at path '/admin/bookings' to enable admin access to booking management interface. Include navigation link in header or admin menu."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add conditional admin navigation link that displays '/admin/bookings' link only when user is authenticated and has admin role. Use useIsAdmin hook to determine visibility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a creative, professional visual theme appropriate for a music band booking platform with consistent styling across all pages",
+      "acceptanceCriteria": [
+        "Website has a cohesive color scheme that evokes music and entertainment (avoid generic blue and purple)",
+        "Typography is clear and modern, suitable for both headings and body text",
+        "Layout is responsive and works well on desktop and mobile devices",
+        "Interactive elements have clear hover and active states",
+        "Visual hierarchy guides users naturally from band discovery to booking"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with music-themed color scheme using warm tones (oranges, reds, golds) and dark backgrounds to evoke live performance atmosphere. Define CSS custom properties for primary, secondary, accent colors, and neutral tones. Apply consistent typography with clear hierarchy for headings and body text. Ensure responsive design patterns. Include the generated crowd-silhouette.dim_1200x400.png from frontend/public/assets/generated/crowd-silhouette.dim_1200x400.png as a background decoration element where appropriate."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette for music booking platform (warm oranges, reds, golds, dark backgrounds). Configure custom font families for headings and body. Add custom spacing and border radius values to match design system. Configure responsive breakpoints if needed."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component that wraps all pages with consistent header, footer, and navigation. Include Header component with logo, navigation links, and LoginButton. Apply consistent padding, max-width constraints, and background styling. Ensure responsive behavior across devices."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent page structure and styling across the entire application."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Music-themed warm color palette */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0 0;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.15 0 0;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0 0;
+        
+        /* Vibrant orange primary */
+        --primary: 0.65 0.20 35;
+        --primary-foreground: 0.98 0 0;
+        
+        --secondary: 0.95 0.01 80;
+        --secondary-foreground: 0.15 0 0;
+        
+        --muted: 0.96 0.01 80;
+        --muted-foreground: 0.50 0.01 80;
+        
+        --accent: 0.95 0.01 80;
+        --accent-foreground: 0.15 0 0;
+        
+        /* Red for destructive actions */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.90 0.01 80;
+        --input: 0.90 0.01 80;
+        --ring: 0.65 0.20 35;
+        
+        /* Stage colors for gradients */
+        --stage-orange: 0.65 0.20 35;
+        --stage-red: 0.55 0.22 25;
+        --stage-gold: 0.75 0.15 75;
+        
+        --chart-1: 0.65 0.20 35;
+        --chart-2: 0.55 0.22 25;
+        --chart-3: 0.75 0.15 75;
+        --chart-4: 0.45 0.15 280;
+        --chart-5: 0.70 0.18 140;
+    }
+
+    .dark {
+        /* Dark mode with concert atmosphere */
+        --background: 0.12 0.02 280;
+        --foreground: 0.95 0.01 80;
+        
+        --card: 0.18 0.02 280;
+        --card-foreground: 0.95 0.01 80;
+        
+        --popover: 0.15 0.02 280;
+        --popover-foreground: 0.95 0.01 80;
+        
+        /* Brighter orange for dark mode */
+        --primary: 0.70 0.22 40;
+        --primary-foreground: 0.12 0.02 280;
+        
+        --secondary: 0.25 0.02 280;
+        --secondary-foreground: 0.95 0.01 80;
+        
+        --muted: 0.25 0.02 280;
+        --muted-foreground: 0.60 0.01 80;
+        
+        --accent: 0.30 0.03 280;
+        --accent-foreground: 0.95 0.01 80;
+        
+        --destructive: 0.60 0.24 25;
+        --destructive-foreground: 0.12 0.02 280;
+        
+        --border: 0.25 0.02 280;
+        --input: 0.25 0.02 280;
+        --ring: 0.70 0.22 40;
+        
+        /* Stage colors for dark mode */
+        --stage-orange: 0.70 0.22 40;
+        --stage-red: 0.60 0.24 25;
+        --stage-gold: 0.80 0.18 75;
+        
+        --chart-1: 0.70 0.22 40;
+        --chart-2: 0.60 0.24 25;
+        --chart-3: 0.80 0.18 75;
+        --chart-4: 0.55 0.18 280;
+        --chart-5: 0.75 0.20 140;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold;
+    }
+}
+
+@layer utilities {
+    .text-stage-orange {
+        color: oklch(var(--stage-orange));
+    }
+    
+    .text-stage-red {
+        color: oklch(var(--stage-red));
+    }
+    
+    .text-stage-gold {
+        color: oklch(var(--stage-gold));
+    }
+    
+    .bg-stage-orange {
+        background-color: oklch(var(--stage-orange));
+    }
+    
+    .bg-stage-red {
+        background-color: oklch(var(--stage-red));
+    }
+    
+    .bg-stage-gold {
+        background-color: oklch(var(--stage-gold));
+    }
+    
+    .border-stage-orange {
+        border-color: oklch(var(--stage-orange));
+    }
+    
+    .fill-stage-red {
+        fill: oklch(var(--stage-red));
+    }
+}
